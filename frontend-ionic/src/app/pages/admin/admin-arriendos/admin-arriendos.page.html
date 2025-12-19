@@ -1,0 +1,171 @@
+<ion-header>
+  <!-- ✅ Implementación de ion-header -->
+  <ion-toolbar>
+    <!-- ✅ Uso de ion-title -->
+    <ion-title>Gestión de Arriendos - Admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- FORMULARIO DE ARRIENDO -->
+  <ion-card>
+    <ion-card-header>
+      <!-- ✅ Directiva *ngIf - Renderizado condicional -->
+      <ion-card-title *ngIf="!isEditMode">➕ Agregar Nuevo Arriendo</ion-card-title>
+      <ion-card-title *ngIf="isEditMode">✏️ Editar Arriendo</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form>
+        <!-- ✅ Uso de ion-input con [(ngModel)] -->
+        <!-- ✅ Enlace de datos bidireccional (Two-way Data Binding) -->
+
+        <ion-item>
+          <ion-label position="stacked">Título *</ion-label>
+          <ion-input [(ngModel)]="titulo" name="titulo" placeholder="Ejemplo: Casa de 2 cuartos" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Descripción *</ion-label>
+          <ion-textarea [(ngModel)]="descripcion" name="descripcion" placeholder="Descripción detallada del arriendo"
+            rows="3" required>
+          </ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Precio Mensual ($) *</ion-label>
+          <ion-input [(ngModel)]="precio_mensual" name="precio" type="number" placeholder="0.00" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Capacidad (personas) *</ion-label>
+          <ion-input [(ngModel)]="capacidad" name="capacidad" type="number" min="1" placeholder="1" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Categoría *</ion-label>
+          <ion-select [(ngModel)]="categoria" name="categoria" placeholder="Seleccione">
+            <ion-select-option value="cuarto">Cuarto</ion-select-option>
+            <ion-select-option value="departamento">Departamento</ion-select-option>
+            <ion-select-option value="casa">Casa</ion-select-option>
+            <ion-select-option value="estudio">Estudio</ion-select-option>
+            <ion-select-option value="residencia">Residencia</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Dirección</ion-label>
+          <ion-input [(ngModel)]="direccion" name="direccion" placeholder="Calle Principal #123">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Sector</ion-label>
+          <ion-input [(ngModel)]="sector" name="sector" placeholder="Barrio Brayan">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Contacto - Nombre</ion-label>
+          <ion-input [(ngModel)]="contacto_nombre" name="contacto_nombre" placeholder="Pedro López">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Contacto - Teléfono</ion-label>
+          <ion-input [(ngModel)]="contacto_telefono" name="contacto_telefono" placeholder="0999111222">
+          </ion-input>
+        </ion-item>
+
+        <!-- ✅ Uso de ion-button -->
+        <!-- ✅ Validaciones visuales en la interfaz (disabled cuando isLoading) -->
+        <div class="button-group">
+          <!-- Mostrar botón Agregar o Actualizar según el modo -->
+          <ion-button *ngIf="!isEditMode" expand="block" color="success" (click)="agregarArriendo()"
+            [disabled]="isLoading || !titulo || !descripcion || precio_mensual <= 0">
+            <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+            {{ isLoading ? 'Guardando...' : 'Agregar Arriendo' }}
+          </ion-button>
+
+          <ion-button *ngIf="isEditMode" expand="block" color="primary" (click)="actualizarArriendo()"
+            [disabled]="isLoading || !titulo || !descripcion || precio_mensual <= 0">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ isLoading ? 'Guardando...' : 'Actualizar Arriendo' }}
+          </ion-button>
+
+          <ion-button *ngIf="isEditMode" expand="block" color="medium" (click)="cancelarEdicion()"
+            [disabled]="isLoading">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Cancelar
+          </ion-button>
+
+          <ion-button expand="block" color="light" (click)="resetForm()" [disabled]="isLoading">
+            <ion-icon name="refresh-outline" slot="start"></ion-icon>
+            Limpiar Formulario
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- LISTA DE ARRIENDOS -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📋 Lista de Arriendos ({{ arriendos.length }})</ion-card-title>
+
+      <!-- Botón de limpiar todo (solo si hay arriendos) -->
+      <!-- ✅ Directiva *ngIf - Validación visual -->
+      <ion-button *ngIf="arriendos.length > 0" expand="block" color="danger" fill="outline" (click)="limpiarTodo()"
+        [disabled]="isLoading">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Eliminar Todos los Arriendos
+      </ion-button>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- ✅ Directiva *ngIf - Validación de lista vacía -->
+      <div *ngIf="arriendos.length === 0" class="empty-state">
+        <ion-icon name="home-outline" size="large" color="medium"></ion-icon>
+        <p>No hay arriendos registrados</p>
+        <p class="text-muted">Agregue un nuevo arriendo usando el formulario superior</p>
+      </div>
+
+      <!-- ✅ Directiva estructural *ngFor - Renderizado dinámico de listas -->
+      <ion-list *ngIf="arriendos.length > 0">
+        <ion-item *ngFor="let arriendo of arriendos; let i = index" class="arriendo-item">
+          <ion-label>
+            <h2><strong>{{ arriendo.titulo }}</strong></h2>
+            <p>💵 ${{ arriendo.precio_mensual }} mensual</p>
+            <p>👥 Capacidad: {{ arriendo.capacidad }} personas</p>
+            <p>📍 {{ arriendo.sector || 'Sin sector' }}</p>
+            <p class="text-muted">ID: {{ arriendo.id }} | Categoría: {{ arriendo.categoria }}</p>
+          </ion-label>
+
+          <div slot="end" class="action-buttons">
+            <!-- Botón Editar -->
+            <ion-button fill="outline" color="primary" size="small" (click)="editarArriendo(arriendo)"
+              [disabled]="isLoading">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+
+            <!-- Botón Eliminar -->
+            <ion-button fill="outline" color="danger" size="small" (click)="eliminarArriendo(arriendo.id)"
+              [disabled]="isLoading">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+
+      <!-- Indicador de carga -->
+      <div *ngIf="isLoading" class="loading-container">
+        <ion-spinner></ion-spinner>
+        <p>Cargando...</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

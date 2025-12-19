@@ -32,7 +32,7 @@
 
   <!-- Header de reseñas -->
   <div class="p-3 pb-0 px-4 d-flex justify-content-between align-items-center">
-    <h3 class="fs-5 fw-medium mb-0">Reseñas</h3>
+    <h3 class="fs-5 fw-medium mb-0">Reseñas ({{ resenas.length }})</h3>
     <div class="bg-light px-3 py-2 rounded-pill d-flex align-items-center gap-2">
       <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill: #4A5568;">
         <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
@@ -41,20 +41,117 @@
     </div>
   </div>
 
-  <!-- Reseñas -->
-  <div class="container-fluid px-3 mt-3">
-    <div class="row">
-      <div class="col-12">
-        <review-item overall-rating="4.5" avatar="https://i.pravatar.cc/150?img=1" user-name="Usuario"
-          user-location="Santo Domingo" stars="5" date="Hace 5 meses"
-          review-text="Excelente lugar, muy cómodo y limpio. La ubicación es perfecta y el dueño muy amable.">
-        </review-item>
+  <!-- ✅ FORMULARIO PARA AGREGAR RESEÑA -->
+  <ion-card *ngIf="isAuthenticated" class="mx-3 mt-3">
+    <ion-card-header>
+      <ion-card-title>✍️ Deja tu Reseña</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- ✅ Calificación con [(ngModel)] -->
+      <ion-item>
+        <ion-label position="stacked">Calificación</ion-label>
+        <ion-input [(ngModel)]="nuevaCalificacion" type="number" min="1" max="5" placeholder="1-5">
+        </ion-input>
+      </ion-item>
 
-        <review-item overall-rating="4.5" avatar="https://i.pravatar.cc/150?img=2" user-name="María González"
-          user-location="Santo Domingo" stars="4" date="Hace 3 meses"
-          review-text="Muy buena experiencia, todo impecable.">
-        </review-item>
+      <!-- Estrellas preview -->
+      <div class="stars-preview">
+        <ion-icon *ngFor="let filled of getStarsArray(nuevaCalificacion)" [name]="filled ? 'star' : 'star-outline'"
+          [color]="filled ? 'warning' : 'medium'">
+        </ion-icon>
       </div>
+
+      <!-- ✅ Comentario con [(ngModel)] -->
+      <ion-item>
+        <ion-label position="stacked">Comentario</ion-label>
+        <ion-textarea [(ngModel)]="nuevoComentario" rows="3" placeholder="Escribe tu experiencia...">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- ✅ Botón con validaciones -->
+      <ion-button expand="block" color="primary"
+        [disabled]="isLoading || !nuevoComentario.trim() || nuevaCalificacion < 1 || nuevaCalificacion > 5"
+        (click)="agregarResena()">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        {{ isLoading ? 'Enviando...' : 'Publicar Reseña' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mensaje para no autenticados -->
+  <ion-card *ngIf="!isAuthenticated" class="mx-3 mt-3">
+    <ion-card-content class="text-center">
+      <p>Inicia sesión para dejar una reseña</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ✅ LISTA DE RESEÑAS con *ngFor -->
+  <div class="container-fluid px-3 mt-3">
+    <!-- ✅ *ngIf para lista vacía -->
+    <div *ngIf="resenas.length === 0" class="text-center py-4">
+      <ion-icon name="chatbox-outline" size="large" color="medium"></ion-icon>
+      <p class="text-muted mt-2">No hay reseñas aún. ¡Sé el primero en comentar!</p>
     </div>
+
+    <!-- ✅ *ngFor para renderizar lista -->
+    <ion-list *ngIf="resenas.length > 0">
+      <ion-item *ngFor="let resena of resenas" class="resena-item">
+        <!-- ✅ *ngIf para modo edición -->
+        <div *ngIf="resenaEditando?.id === resena.id" class="edit-mode">
+          <ion-item>
+            <ion-label position="stacked">Calificación</ion-label>
+            <ion-input [(ngModel)]="calificacionEdit" type="number" min="1" max="5">
+            </ion-input>
+          </ion-item>
+
+          <div class="stars-preview">
+            <ion-icon *ngFor="let filled of getStarsArray(calificacionEdit)" [name]="filled ? 'star' : 'star-outline'"
+              [color]="filled ? 'warning' : 'medium'">
+            </ion-icon>
+          </div>
+
+          <ion-item>
+            <ion-label position="stacked">Comentario</ion-label>
+            <ion-textarea [(ngModel)]="comentarioEdit" rows="3">
+            </ion-textarea>
+          </ion-item>
+
+          <div class="button-group-inline">
+            <ion-button size="small" color="primary" (click)="guardarEdicion()">
+              <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button size="small" color="medium" (click)="cancelarEdicion()">
+              <ion-icon name="close" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <!-- ✅ Vista normal de reseña -->
+        <ion-label *ngIf="resenaEditando?.id !== resena.id">
+          <h2><strong>{{ resena.usuario?.nombre || 'Usuario' }}</strong></h2>
+
+          <!-- Estrellas -->
+          <div class="stars-container">
+            <ion-icon *ngFor="let filled of getStarsArray(resena.calificacion)"
+              [name]="filled ? 'star' : 'star-outline'" [color]="filled ? 'warning' : 'medium'" size="small">
+            </ion-icon>
+            <span class="rating-text">({{ resena.calificacion }}/5)</span>
+          </div>
+
+          <p class="comment-text">{{ resena.comentario }}</p>
+          <p class="text-muted">{{ resena.created_at | date:'medium' }}</p>
+        </ion-label>
+
+        <!-- ✅ Botones solo para propias reseñas -->
+        <div *ngIf="esMiResena(resena) && resenaEditando?.id !== resena.id" slot="end" class="action-buttons">
+          <ion-button fill="outline" size="small" color="primary" (click)="iniciarEdicion(resena)">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+          <ion-button fill="outline" size="small" color="danger" (click)="eliminarResena(resena.id)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-list>
   </div>
 </ion-content>

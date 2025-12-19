@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'arriendos',
+    redirectTo: 'auth/login', // Redirigir al login primero
     pathMatch: 'full',
   },
   {
@@ -37,10 +38,21 @@ export const routes: Routes = [
   },
   {
     path: 'arriendos-detalle',
-    loadComponent: () => import('./pages/arriendos/arriendos-detalle/arriendos-detalle.page').then( m => m.ArriendosDetallePage)
+    loadComponent: () => import('./pages/arriendos/arriendos-detalle/arriendos-detalle.page').then(m => m.ArriendosDetallePage)
   },
   {
     path: 'ir-casa',
-    loadComponent: () => import('./pages/ir-casa/ir-casa.page').then( m => m.IrCasaPage)
+    loadComponent: () => import('./pages/ir-casa/ir-casa.page').then(m => m.IrCasaPage)
+  },
+  // RUTA PROTEGIDA - Solo Admin
+  {
+    path: 'admin/arriendos',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/admin/admin-arriendos/admin-arriendos.page').then(m => m.AdminArriendosPage)
+  },
+  {
+    path: 'admin/resenas',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/admin/admin-resenas/admin-resenas.page').then(m => m.AdminResenasPage)
   },
 ];

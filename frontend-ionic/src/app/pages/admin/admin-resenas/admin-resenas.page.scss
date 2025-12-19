@@ -1,0 +1,93 @@
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ion-color-medium);
+
+    ion-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+    }
+
+    p {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    .text-muted {
+        font-size: 12px;
+        color: var(--ion-color-medium-shade);
+    }
+}
+
+.resena-item {
+    margin-bottom: 12px;
+    border-left: 4px solid var(--ion-color-primary);
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .stars-container {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin: 8px 0;
+
+        ion-icon {
+            font-size: 18px;
+        }
+
+        .rating-number {
+            margin-left: 8px;
+            font-size: 12px;
+            color: var(--ion-color-medium);
+        }
+    }
+
+    .comment-text {
+        margin: 12px 0;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+.loading-container {
+    text-align: center;
+    padding: 20px;
+
+    ion-spinner {
+        margin: 0 auto 10px;
+    }
+}
+
+.text-muted {
+    color: var(--ion-color-medium);
+    font-size: 12px;
+}
+
+.stars-display {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+
+    ion-icon {
+        font-size: 24px;
+    }
+}
+
+ion-card {
+    margin-bottom: 20px;
+}
+
+ion-item {
+    margin-bottom: 12px;
+}

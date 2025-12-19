@@ -30,6 +30,7 @@ class Usuario extends Authenticatable
         'google_id',
         'foto_perfil',
         'telefono',
+        'rol', // Agregado para sistema de roles
     ];
 
     /**
@@ -53,6 +54,14 @@ class Usuario extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Verificar si el usuario es administrador
+     */
+    public function isAdmin(): bool
+    {
+        return $this->rol === 'admin';
     }
 
     /**

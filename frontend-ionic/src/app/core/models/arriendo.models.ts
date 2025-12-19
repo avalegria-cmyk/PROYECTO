@@ -11,11 +11,14 @@ export interface Arriendo {
     lat: number;
     lon: number;
     wifi: boolean;
+    servicios_basicos?: boolean; // Servicios básicos incluidos
     caracteristicas: any;  // JSON array
     servicios_incluidos: any;  // JSON array
     fotos: FotoArriendo[];
     valoracion?: number;
     es_favorito?: boolean;
+    contacto_nombre?: string; // Campo de contacto
+    contacto_telefono?: string; // Campo de contacto
     created_at?: string;
     updated_at?: string;
 }

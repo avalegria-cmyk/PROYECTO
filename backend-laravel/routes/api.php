@@ -10,15 +10,7 @@ use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\TransporteController;
 use App\Http\Controllers\Api\CarritoController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes - Bacan City
-|--------------------------------------------------------------------------
-|
-| Todas las rutas de la API REST para el proyecto Bacan City
-| Cubre los requerimientos funcionales RF01 - RF23
-|
-*/
+
 
 // ============================================
 // AUTENTICACIÓN - RF01, RF02
@@ -64,12 +56,31 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/transacciones', [TarjetaController::class, 'transacciones']);
 
     // ============================================
-    // ARRIENDOS - RF07, RF08, RF09, RF10
+    // ARRIENDOS - RF07, RF08, RF09, RF10  
     // ============================================
+    // Rutas públicas (sin autenticación)
     Route::get('/arriendos/destacados', [ArriendoController::class, 'destacados']);
-    Route::get('/arriendos/{id}/resenas', [ArriendoController::class, 'resenas']);
-    Route::post('/arriendos/{id}/resenas', [ArriendoController::class, 'agregarResena']);
+    Route::get('/arriendos/{id}/resenas', [\App\Http\Controllers\Api\ResenaController::class, 'getByArriendo']);
     Route::apiResource('arriendos', ArriendoController::class)->only(['index', 'show']);
+
+    // Rutas que requieren autenticación para reseñas
+    Route::post('/arriendos/{id}/resenas', [\App\Http\Controllers\Api\ResenaController::class, 'store']);
+    Route::put('/resenas/{id}', [\App\Http\Controllers\Api\ResenaController::class, 'update']);
+    Route::delete('/resenas/{id}', [\App\Http\Controllers\Api\ResenaController::class, 'destroy']);
+
+
+    // ============================================
+    // ADMINISTRACIÓN - Solo Admin
+    // ============================================
+    Route::middleware('admin')->prefix('admin')->group(function () {
+        // CRUD de Arriendos
+        Route::post('/arriendos', [ArriendoController::class, 'store']);
+        Route::put('/arriendos/{id}', [ArriendoController::class, 'update']);
+        Route::delete('/arriendos/{id}', [ArriendoController::class, 'destroy']);
+
+        // Ver todas las reseñas
+        Route::get('/resenas', [\App\Http\Controllers\Api\ResenaController::class, 'index']);
+    });
 
     // ============================================
     // TRANSPORTE - RF11, RF12, RF13, RF14, RF15, RF16

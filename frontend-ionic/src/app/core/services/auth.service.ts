@@ -160,4 +160,12 @@ export class AuthService {
     get currentUserValue(): Usuario | null {
         return this.currentUserSubject.value;
     }
+
+    /**
+     * Verificar si el usuario actual es administrador
+     */
+    isAdmin(): boolean {
+        const user = this.currentUserValue;
+        return user?.rol === 'admin';
+    }
 }

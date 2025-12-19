@@ -109,4 +109,25 @@ export class ArriendosService {
         }
         return arriendo;
     }
+
+    /**
+     * ADMIN: Crear nuevo arriendo
+     */
+    createArriendo(data: Partial<Arriendo>): Observable<ApiResponse<Arriendo>> {
+        return this.http.post<ApiResponse<Arriendo>>(`${environment.apiUrl}/admin/arriendos`, data);
+    }
+
+    /**
+     * ADMIN: Actualizar arriendo existente
+     */
+    updateArriendo(id: number, data: Partial<Arriendo>): Observable<ApiResponse<Arriendo>> {
+        return this.http.put<ApiResponse<Arriendo>>(`${environment.apiUrl}/admin/arriendos/${id}`, data);
+    }
+
+    /**
+     * ADMIN: Eliminar arriendo
+     */
+    deleteArriendo(id: number): Observable<ApiResponse> {
+        return this.http.delete<ApiResponse>(`${environment.apiUrl}/admin/arriendos/${id}`);
+    }
 }

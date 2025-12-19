@@ -177,6 +177,7 @@ class ArriendoController extends Controller
         ], 201);
     }
 
+
     /**
      * Obtener arriendos destacados
      * GET /api/arriendos/destacados
@@ -192,6 +193,106 @@ class ArriendoController extends Controller
         return response()->json([
             'success' => true,
             'data' => $arriendos
+        ]);
+    }
+
+    /**
+     * ADMIN: Crear nuevo arriendo
+     * POST /api/admin/arriendos
+     */
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'titulo' => 'required|string|max:255',
+            'descripcion' => 'required|string',
+            'precio_mensual' => 'required|numeric|min:0',
+            'capacidad' => 'required|integer|min:1',
+            'categoria' => 'required|in:cuarto,departamento,casa,estudio,residencia',
+            'sector' => 'required|string|max:255',
+            'direccion' => 'nullable|string',
+            'wifi' => 'boolean',
+            'servicios_basicos' => 'boolean',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $arriendo = Arriendo::create($request->all());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Arriendo creado exitosamente',
+            'data' => $arriendo
+        ], 201);
+    }
+
+    /**
+     * ADMIN: Actualizar arriendo existente
+     * PUT/PATCH /api/admin/arriendos/{id}
+     */
+    public function update(Request $request, $id)
+    {
+        $arriendo = Arriendo::find($id);
+
+        if (!$arriendo) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Arriendo no encontrado'
+            ], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'titulo' => 'sometimes|string|max:255',
+            'descripcion' => 'sometimes|string',
+            'precio_mensual' => 'sometimes|numeric|min:0',
+            'capacidad' => 'sometimes|integer|min:1',
+            'categoria' => 'sometimes|in:cuarto,departamento,casa,estudio,residencia',
+            'sector' => 'sometimes|string|max:255',
+            'direccion' => 'nullable|string',
+            'wifi' => 'boolean',
+            'servicios_basicos' => 'boolean',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $arriendo->update($request->all());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Arriendo actualizado exitosamente',
+            'data' => $arriendo
+        ]);
+    }
+
+    /**
+     * ADMIN: Eliminar arriendo
+     * DELETE /api/admin/arriendos/{id}
+     */
+    public function destroy($id)
+    {
+        $arriendo = Arriendo::find($id);
+
+        if (!$arriendo) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Arriendo no encontrado'
+            ], 404);
+        }
+
+        $arriendo->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Arriendo eliminado exitosamente'
         ]);
     }
 }

@@ -6,6 +6,7 @@ export interface Usuario {
     telefono?: string;
     google_id?: string;
     email_verified_at?: string;
+    rol?: 'usuario' | 'admin'; // Sistema de roles
     created_at: string;
     updated_at: string;
 }

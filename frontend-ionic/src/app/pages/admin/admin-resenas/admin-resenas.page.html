@@ -1,0 +1,132 @@
+<ion-header>
+  <!-- ✅ ion-header + ion-title -->
+  <ion-toolbar>
+    <ion-title>Gestión de Reseñas - Admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- FORMULARIO DE EDICIÓN -->
+  <ion-card>
+    <ion-card-header>
+      <!-- ✅ Directiva *ngIf - Renderizado condicional -->
+      <ion-card-title *ngIf="isEditMode">✏️ Editar Reseña</ion-card-title>
+      <ion-card-title *ngIf="!isEditMode">📋 Gestión de Reseñas</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content *ngIf="isEditMode">
+      <form>
+        <!-- ✅ Two-way Data Binding con [(ngModel)] -->
+
+        <ion-item>
+          <ion-label position="stacked">Usuario</ion-label>
+          <ion-input [value]="nombreUsuario" disabled>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Calificación (1-5) *</ion-label>
+          <ion-input [(ngModel)]="calificacion" name="calificacion" type="number" min="1" max="5" required>
+          </ion-input>
+        </ion-item>
+
+        <!-- Visualización de estrellas -->
+        <div class="stars-display">
+          <ion-icon *ngFor="let filled of getStarsArray(calificacion)" [name]="filled ? 'star' : 'star-outline'"
+            [color]="filled ? 'warning' : 'medium'">
+          </ion-icon>
+        </div>
+
+        <ion-item>
+          <ion-label position="stacked">Comentario *</ion-label>
+          <ion-textarea [(ngModel)]="comentario" name="comentario" placeholder="Escribe el comentario..." rows="4"
+            required>
+          </ion-textarea>
+        </ion-item>
+
+        <!-- ✅ ion-button con validaciones -->
+        <div class="button-group">
+          <ion-button expand="block" color="primary" (click)="actualizarResena()"
+            [disabled]="isLoading || !comentario || calificacion < 1 || calificacion > 5">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ isLoading ? 'Guardando...' : 'Actualizar Reseña' }}
+          </ion-button>
+
+          <ion-button expand="block" color="medium" (click)="cancelarEdicion()" [disabled]="isLoading">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Cancelar
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- LISTA DE RESEÑAS -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📝 Todas las Reseñas ({{ resenas.length }})</ion-card-title>
+
+      <!-- Botón limpiar todo -->
+      <!-- ✅ Directiva *ngIf -->
+      <ion-button *ngIf="resenas.length > 0" expand="block" color="danger" fill="outline" (click)="limpiarTodo()"
+        [disabled]="isLoading">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Eliminar Todas las Reseñas
+      </ion-button>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- ✅ Validación de lista vacía con *ngIf -->
+      <div *ngIf="resenas.length === 0" class="empty-state">
+        <ion-icon name="chatbox-outline" size="large" color="medium"></ion-icon>
+        <p>No hay reseñas registradas</p>
+        <p class="text-muted">Las reseñas de los usuarios aparecerán aquí</p>
+      </div>
+
+      <!-- ✅ Directiva *ngFor - Renderizado dinámico -->
+      <ion-list *ngIf="resenas.length > 0">
+        <ion-item *ngFor="let resena of resenas; let i = index" class="resena-item">
+          <ion-label>
+            <h2><strong>{{ resena.usuario?.nombre || 'Usuario' }}</strong></h2>
+
+            <!-- Estrellas de calificación -->
+            <div class="stars-container">
+              <ion-icon *ngFor="let filled of getStarsArray(resena.calificacion)"
+                [name]="filled ? 'star' : 'star-outline'" [color]="filled ? 'warning' : 'medium'" size="small">
+              </ion-icon>
+              <span class="rating-number">({{ resena.calificacion }}/5)</span>
+            </div>
+
+            <p class="comment-text">{{ resena.comentario }}</p>
+            <p class="text-muted">
+              ID: {{ resena.id }} |
+              Arriendo #{{ resena.reviewable_id }} |
+              {{ resena.created_at | date:'short' }}
+            </p>
+          </ion-label>
+
+          <div slot="end" class="action-buttons">
+            <!-- Botón Editar -->
+            <ion-button fill="outline" color="primary" size="small" (click)="editarResena(resena)"
+              [disabled]="isLoading">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+
+            <!-- Botón Eliminar -->
+            <ion-button fill="outline" color="danger" size="small" (click)="eliminarResena(resena.id)"
+              [disabled]="isLoading">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+
+      <!-- Indicador de carga -->
+      <div *ngIf="isLoading" class="loading-container">
+        <ion-spinner></ion-spinner>
+        <p>Cargando...</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
