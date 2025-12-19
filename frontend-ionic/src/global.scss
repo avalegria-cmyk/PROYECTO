@@ -1,0 +1,245 @@
+/* ============================================
+   ESTILOS GLOBALES - BacanCity Ionic
+   Migrados del proyecto original vanilla HTML
+   ============================================ */
+
+/* Importar fuente Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&display=swap');
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif !important;
+    background: #F4F5F7 !important;
+    padding: 0;
+    padding-bottom: 90px;
+    /* Espacio para el navbar fijo */
+}
+
+ion-content {
+    --background: #F4F5F7 !important;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 20px;
+    }
+}
+
+/* ============================================
+   FILTER BUTTON
+   ============================================ */
+.filter-icon-btn {
+    background: #E9E9EA;
+    border: none;
+    border-radius: 50px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.filter-icon-btn:hover {
+    background: #D9D9D9;
+}
+
+/* ============================================
+   CATEGORIES CONTAINER
+   ============================================ */
+.categories-container {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+    scrollbar-color: #D9D9D9 transparent;
+}
+
+/* Para webkit (Chrome, Safari, Edge) */
+.categories-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.categories-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.categories-container::-webkit-scrollbar-thumb {
+    background: #D9D9D9;
+    border-radius: 10px;
+}
+
+.categories-container::-webkit-scrollbar-thumb:hover {
+    background: #C5C5C5;
+}
+
+/* ============================================
+   BLOQUEADOR DE PANTALLAS GRANDES
+   ============================================ */
+/* Ocultar el overlay por defecto */
+#desktop-blocker {
+    display: none;
+}
+
+/* Mostrar overlay en pantallas grandes (más de 992px) */
+@media (min-width: 992px) {
+    #desktop-blocker {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #FDB44B 0%, #FFCC00 100%);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    /* Ocultar el contenido principal */
+    body>*:not(#desktop-blocker) {
+        display: none !important;
+    }
+}
+
+.blocker-content {
+    text-align: center;
+    color: #fff;
+    max-width: 600px;
+}
+
+.error-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.error-subtitle {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 40px;
+    font-family: 'Poppins', sans-serif;
+    opacity: 0.95;
+}
+
+.illustration-container {
+    position: relative;
+    width: 400px;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.error-image {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.blocker-instructions {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px 30px;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .error-title {
+        font-size: 36px;
+    }
+
+    .error-subtitle {
+        font-size: 16px;
+    }
+
+    .illustration-container {
+        width: 300px;
+        height: auto;
+        margin-bottom: 15px;
+    }
+
+    .error-image {
+        max-width: 300px;
+    }
+
+    .blocker-instructions {
+        font-size: 14px;
+        padding: 15px 20px;
+        margin-top: 20px;
+    }
+}
+
+/* ============================================
+   NAVBAR BOTTOM STYLES
+   ============================================ */
+:root {
+    --accent-color: #E63631;
+    --backdrop-color: #f5f5f5;
+    --app-content-background-color: #ffffff;
+}
+
+/* Responsive adjustments para el espaciado del body */
+@media (max-width: 480px) {
+    body {
+        padding-bottom: 80px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        padding-bottom: 85px;
+    }
+}
+
+@media (min-width: 769px) {
+    body {
+        padding-bottom: 95px;
+    }
+}

@@ -1,0 +1,24 @@
+<ion-header>
+  <app-header [username]="currentUser" [location]="'Luz de Americo, Santo Domingo'"></app-header>
+</ion-header>
+
+<!-- Botón de regreso FUERA del ion-content -->
+<div class="back-container">
+  <button class="back-button" (click)="goBack()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</div>
+
+<ion-content>
+  <!-- Mapa (placeholder por ahora, usaremos Leaflet) -->
+  <div id="map" class="map-container"></div>
+
+  <!-- Contact Info flotante -->
+  <div class="contact-wrapper">
+    <contact-info [attr.location]="location" [attr.address]="address" owner-avatar="https://i.pravatar.cc/150?img=5"
+      owner-name="Auron Play" member-since="hace 2 años" [attr.whatsapp]="whatsapp" recommendations="12">
+    </contact-info>
+  </div>
+</ion-content>

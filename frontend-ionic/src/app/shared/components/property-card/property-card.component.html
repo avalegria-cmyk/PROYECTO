@@ -1,0 +1,58 @@
+<ion-card (click)="onCardClick()" class="property-card">
+  <!-- Imagen -->
+  <div class="image-container">
+    <img [src]="mainPhoto" [alt]="arriendo.titulo" class="property-image">
+
+    <!-- Botón Favorito -->
+    <ion-button (click)="onFavoriteClick($event)" class="favorite-btn" fill="clear" size="small">
+      <ion-icon [name]="arriendo.es_favorito ? 'heart' : 'heart-outline'" [color]="arriendo.es_favorito ? 'danger' : ''"
+        slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <!-- Categoría Badge -->
+    <ion-badge class="category-badge" color="primary">
+      {{ arriendo.categoria }}
+    </ion-badge>
+  </div>
+
+  <!-- Contenido -->
+  <ion-card-content>
+    <h3 class="title">{{ arriendo.titulo }}</h3>
+
+    <div class="location">
+      <ion-icon name="location-outline"></ion-icon>
+      <span>{{ arriendo.sector }}</span>
+    </div>
+
+    <div class="features">
+      <span class="feature-item">
+        <ion-icon name="people-outline"></ion-icon>
+        {{ arriendo.capacidad }} personas
+      </span>
+      <span class="feature-item" *ngIf="arriendo.wifi">
+        <ion-icon name="wifi-outline"></ion-icon>
+        WiFi
+      </span>
+    </div>
+
+    <!-- Características -->
+    <div class="tags" *ngIf="caracteristicasArray.length > 0">
+      <ion-chip *ngFor="let caracteristica of caracteristicasArray.slice(0, 3)" size="small">
+        {{ caracteristica }}
+      </ion-chip>
+    </div>
+
+    <div class="footer">
+      <div class="price">
+        <span class="amount">${{ arriendo.precio_mensual }}</span>
+        <span class="period">/mes</span>
+      </div>
+
+      <!-- Rating -->
+      <div class="rating" *ngIf="arriendo.valoracion">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span>{{ arriendo.valoracion }}</span>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>
